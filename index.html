@@ -1,0 +1,1102 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Маленькі кроки до безпеки</title>
+<style>
+:root {
+  --pink:#f6dce9;
+  --blue:#dceefa;
+  --lilac:#e9e1fa;
+  --yellow:#fff1c9;
+  --ink:#51465d;
+  --white:#fff;
+  --green:#dff2e5;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(135deg,#fff5f8,#eff8ff,#f8f2ff);
+}
+button {font:inherit;cursor:pointer;border:0}
+button:focus-visible {
+  outline:4px solid #8bbde7;
+  outline-offset:3px;
+}
+.app {
+  width:min(100% - 28px,980px);
+  margin:auto;
+  padding:22px 0 36px;
+}
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+.brand {
+  font-weight:900;
+  font-size:20px;
+  color:#78658e;
+}
+.sound {
+  background:#fff;
+  border:2px solid #eee3f2;
+  border-radius:30px;
+  padding:10px 15px;
+  color:var(--ink);
+  font-weight:700;
+}
+.panel {
+  background:rgba(255,255,255,.94);
+  border:1px solid #fff;
+  border-radius:30px;
+  box-shadow:0 12px 35px rgba(91,72,111,.12);
+  padding:clamp(20px,5vw,42px);
+  text-align:center;
+}
+.hero {overflow:hidden;position:relative}
+.bear {
+  font-size:clamp(82px,17vw,142px);
+  line-height:1.2;
+  display:block;
+}
+h1 {
+  font-size:clamp(30px,6vw,48px);
+  line-height:1.1;
+  margin:12px 0;
+  color:#79618f;
+}
+h2 {
+  font-size:clamp(24px,4vw,34px);
+  margin:4px 0 12px;
+  color:#79618f;
+}
+p {
+  font-size:clamp(16px,2.5vw,19px);
+  line-height:1.55;
+}
+.lead {
+  max-width:650px;
+  margin:0 auto 24px;
+  color:#71677c;
+}
+.primary {
+  background:linear-gradient(100deg,#e9c8df,#cfe5f6);
+  color:#51445f;
+  font-weight:900;
+  font-size:20px;
+  padding:16px 30px;
+  border-radius:18px;
+  box-shadow:0 6px 0 #d5c4dd;
+  transition:.18s;
+}
+.primary:hover {transform:translateY(-2px)}
+.primary:active {
+  transform:translateY(2px);
+  box-shadow:0 3px 0 #d5c4dd;
+}
+.small-note {
+  font-size:14px;
+  color:#82778b;
+  margin-top:20px;
+}
+.hud {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.pill {
+  background:#fff;
+  border-radius:20px;
+  padding:10px 16px;
+  font-weight:800;
+  box-shadow:0 4px 14px #75628b12;
+}
+.stars {color:#d49c25}
+.progress-wrap {
+  background:#fff;
+  border-radius:20px;
+  padding:5px;
+  margin-bottom:22px;
+}
+.progress {
+  height:12px;
+  border-radius:20px;
+  background:linear-gradient(90deg,#f2c9df,#c8e5f7,#e5d9fa);
+  width:0%;
+  transition:width .4s;
+}
+.level-dots {
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  margin:12px 0 22px;
+}
+.dot {
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#eee8f3;
+  color:#8b8095;
+  font-weight:900;
+}
+.dot.done {
+  background:#dff1e5;
+  color:#4c8b66;
+}
+.dot.current {
+  background:#f8df9d;
+  color:#806126;
+  transform:scale(1.12);
+}
+.question-count {
+  color:#9a8da3;
+  font-weight:700;
+  font-size:14px;
+  margin:0 0 8px;
+}
+.question {
+  font-size:clamp(21px,4vw,28px);
+  font-weight:900;
+  line-height:1.3;
+  margin:10px auto 22px;
+  max-width:720px;
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));
+  gap:14px;
+  margin:0 auto;
+  max-width:800px;
+}
+.choice {
+  background:#fff;
+  border:3px solid #f0e8f3;
+  border-radius:22px;
+  min-height:150px;
+  padding:18px 12px;
+  color:var(--ink);
+  box-shadow:0 5px 14px #77618b12;
+  transition:.18s;
+}
+.choice:hover {
+  transform:translateY(-4px);
+  border-color:#d9c5e7;
+}
+.choice .pic {
+  display:block;
+  font-size:clamp(42px,8vw,62px);
+  margin-bottom:10px;
+}
+.choice .word {
+  font-weight:900;
+  font-size:17px;
+  line-height:1.25;
+}
+.choice.correct {
+  border-color:#91cda5;
+  background:#f0fbf3;
+  animation:bounce .45s;
+}
+.choice.wrong {
+  border-color:#e9b5c8;
+  background:#fff6f8;
+  animation:shake .35s;
+}
+.feedback {
+  min-height:62px;
+  margin:18px auto 4px;
+  padding:12px 18px;
+  max-width:650px;
+  border-radius:18px;
+  font-weight:800;
+  font-size:18px;
+  line-height:1.4;
+}
+.feedback.good {
+  background:#eaf7ed;
+  color:#477b57;
+}
+.feedback.try {
+  background:#fff3dc;
+  color:#866c38;
+}
+.next {margin-top:14px}
+.hidden {display:none!important}
+.tip {
+  background:#f6f1fc;
+  border-radius:18px;
+  padding:13px 16px;
+  margin:18px auto 0;
+  max-width:700px;
+  color:#746581;
+  font-size:15px;
+  line-height:1.45;
+}
+.completion {
+  background:linear-gradient(135deg,#fff,#fff8e7);
+  border:3px dashed #e5c879;
+  border-radius:24px;
+  padding:26px;
+  margin:20px auto;
+  max-width:650px;
+}
+.diploma-title {
+  font-size:clamp(25px,5vw,38px);
+  color:#9b7b39;
+  font-weight:900;
+}
+.diploma-name {
+  font-size:25px;
+  font-weight:900;
+  border-bottom:2px solid #d9c58f;
+  display:inline-block;
+  padding:10px 20px;
+  margin:10px;
+}
+.actions {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.secondary {
+  background:#f0e9f6;
+  color:#655477;
+  padding:13px 20px;
+  border-radius:16px;
+  font-weight:800;
+}
+footer {
+  text-align:center;
+  color:#9a8fa2;
+  font-size:13px;
+  padding:18px 0 0;
+}
+.confetti {
+  position:fixed;
+  pointer-events:none;
+  z-index:10;
+  font-size:25px;
+  animation:fall 1.2s ease-out forwards;
+}
+@keyframes bounce {
+  0%,100% {transform:scale(1)}
+  40% {transform:scale(1.06)}
+}
+@keyframes shake {
+  0%,100% {transform:translateX(0)}
+  25% {transform:translateX(-5px)}
+  75% {transform:translateX(5px)}
+}
+@keyframes fall {
+  0% {
+    transform:translateY(-20px) rotate(0);
+    opacity:1;
+  }
+  100% {
+    transform:translateY(85vh) rotate(500deg);
+    opacity:0;
+  }
+}
+@media(max-width:520px) {
+  .app {
+    width:min(100% - 18px,980px);
+    padding-top:12px;
+  }
+  .panel {
+    border-radius:23px;
+    padding:20px 14px;
+  }
+  .choice {
+    min-height:125px;
+    padding:13px 8px;
+  }
+  .hud {justify-content:center}
+  .brand {font-size:15px}
+}
+@media print {
+  body {background:#fff}
+  .topbar,.hud,.progress-wrap,.level-dots,
+  .actions,footer {display:none!important}
+  .app {width:100%;padding:0}
+  .panel {box-shadow:none;border:0}
+  .completion {border:3px dashed #c9a84f}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<div class="topbar">
+  <div class="brand">🐻 Маленькі кроки до безпеки</div>
+  <button class="sound" id="soundBtn">
+    🔊 Звук увімкнено
+  </button>
+</div>
+
+<!-- ГОЛОВНА СТОРІНКА -->
+<main id="home" class="panel hero">
+  <span class="bear">🐻</span>
+
+  <h1>Маленькі кроки<br>до безпеки</h1>
+
+  <p class="lead">
+    Привіт! Я ведмедик Тедді.
+    Давай разом навчимося розуміти свої почуття,
+    заспокоюватися та пам’ятати прості правила безпеки.
+  </p>
+
+  <button class="primary" id="startBtn">
+    Розпочати гру
+  </button>
+
+  <p class="small-note">
+    Грай разом із дорослим, якому довіряєш.
+    Ти не сам / не сама! 💗
+  </p>
+</main>
+
+<!-- ІГРОВА СТОРІНКА -->
+<section id="game" class="hidden">
+
+  <div class="hud">
+    <div class="pill" id="levelLabel">
+      Рівень 1 із 5
+    </div>
+
+    <div class="pill stars">
+      ⭐ Зірочки:
+      <span id="starCount">0</span>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <div class="level-dots" id="dots">
+    <span class="dot current">1</span>
+    <span class="dot">2</span>
+    <span class="dot">3</span>
+    <span class="dot">4</span>
+    <span class="dot">5</span>
+  </div>
+
+  <div class="panel">
+
+    <p class="question-count" id="questionCount">
+      Завдання 1 із 3
+    </p>
+
+    <h2 id="levelTitle">Впізнай емоцію</h2>
+
+    <div class="bear" style="font-size:76px" id="mascot">
+      🐻
+    </div>
+
+    <p class="question" id="question"></p>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="feedback" id="feedback"
+         role="status" aria-live="polite">
+    </div>
+
+    <button class="primary next hidden" id="nextBtn">
+      Далі
+    </button>
+
+    <div class="tip" id="tip"></div>
+
+  </div>
+</section>
+
+<!-- ФІНАЛЬНА СТОРІНКА -->
+<section id="finish" class="panel hidden">
+
+  <span class="bear">🐻🎉</span>
+
+  <h1>Ти це зробив / зробила!</h1>
+
+  <p class="lead">
+    Вітаю! Ти пройшов усі п'ять рівнів
+    і став справжнім знавцем важливих правил.
+  </p>
+
+  <div class="completion">
+
+    <div style="font-size:48px">
+      🏅 ⭐ 🏅
+    </div>
+
+    <div class="diploma-title">
+      ДИПЛОМ
+    </div>
+
+    <p>
+      <strong>Маленький знавець безпеки</strong>
+    </p>
+
+    <div class="diploma-name">
+      Мій маленький герой
+    </div>
+
+    <p>
+      Зібрано зірочок:
+      <strong id="finalStars">0</strong> ⭐
+    </p>
+
+    <p style="font-size:14px">
+      Дата: <span id="today"></span>
+    </p>
+
+  </div>
+
+  <div class="actions">
+
+    <button class="primary" id="restartBtn">
+      Грати ще раз
+    </button>
+
+    <button class="secondary" id="printBtn">
+      🖨️ Роздрукувати диплом
+    </button>
+
+  </div>
+</section>
+
+<footer>
+  Гра створена для доброзичливого навчання дітей 4–6 років.
+  Правила безпеки завжди пояснює дорослий.
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* ===================================
+   ДАНІ П'ЯТИ РІВНІВ
+=================================== */
+
+const levels = [
+
+/* РІВЕНЬ 1 */
+{
+ title:"Впізнай емоцію",
+
+ tip:"Усі почуття нормальні. Якщо хочеться плакати або страшно — можна сказати про це дорослому.",
+
+ tasks:[
+
+ {
+  q:"Подивись на ведмедика. Він усміхається і радіє. Що він відчуває?",
+  mascot:"🐻😊",
+  a:0,
+  opts:[
+   ["😊","Радість"],
+   ["😢","Сум"],
+   ["😨","Страх"],
+   ["😠","Злість"]
+  ]
+ },
+
+ {
+  q:"Ведмедик засумував, бо скучив за другом. Яка це емоція?",
+  mascot:"🐻😢",
+  a:1,
+  opts:[
+   ["😠","Злість"],
+   ["😢","Сум"],
+   ["😊","Радість"],
+   ["😨","Страх"]
+  ]
+ },
+
+ {
+  q:"Ведмедик почув незнайомий гучний звук і злякався. Що він відчуває?",
+  mascot:"🐻😨",
+  a:2,
+  opts:[
+   ["😊","Радість"],
+   ["😠","Злість"],
+   ["😨","Страх"],
+   ["😢","Сум"]
+  ]
+ }
+
+ ]
+},
+
+/* РІВЕНЬ 2 */
+{
+ title:"Що допоможе заспокоїтися?",
+
+ tip:"Можна спробувати кілька способів. Якщо не стає спокійніше, попроси дорослого побути поруч.",
+
+ tasks:[
+
+ {
+  q:"Ведмедику трохи тривожно. Що може допомогти йому відчути затишок?",
+  mascot:"🐻💗",
+  a:0,
+  opts:[
+   ["🧸","Обійняти улюблену іграшку"],
+   ["🧸➡️","Сховати іграшку подалі"],
+   ["🙈","Нікому нічого не казати"]
+  ]
+ },
+
+ {
+  q:"Ведмедик хоче, щоб його підтримали. Що йому зробити?",
+  mascot:"🐻🤗",
+  a:1,
+  opts:[
+   ["🚶","Піти самому"],
+   ["👩‍👦","Поговорити з мамою чи татом"],
+   ["🙉","Не слухати нікого"]
+  ]
+ },
+
+ {
+  q:"Давай допоможемо ведмедику заспокоїти дихання. Що спробувати?",
+  mascot:"🐻🌼",
+  a:2,
+  opts:[
+   ["🏃","Дуже швидко бігати"],
+   ["😤","Затримати дихання надовго"],
+   ["🌬️","Зробити спокійний вдих і видих"]
+  ]
+ }
+
+ ]
+},
+
+/* РІВЕНЬ 3 */
+{
+ title:"Знайди безпечне місце",
+
+ tip:"Під час небезпеки слухай дорослого, не відходь від нього та йди до визначеного укриття. Не повертайся за речами.",
+
+ tasks:[
+
+ {
+  q:"Дорослий сказав перейти в укриття. Куди потрібно йти разом із ним?",
+  mascot:"🐻🏠",
+  a:0,
+  opts:[
+   ["🛡️","До визначеного укриття"],
+   ["🛝","На дитячий майданчик"],
+   ["🪟","До вікна подивитися"]
+  ]
+ },
+
+ {
+  q:"Ви вдома, а дорослий пояснив, де найбезпечніше місце. Що зробити?",
+  mascot:"🐻🏡",
+  a:1,
+  opts:[
+   ["🌳","Вийти надвір самому"],
+   ["👨‍👩‍👧","Перейти з дорослим у визначене безпечне місце"],
+   ["🪟","Стояти біля вікна"]
+  ]
+ },
+
+ {
+  q:"Ви вже в укритті. Як краще поводитися?",
+  mascot:"🐻💛",
+  a:2,
+  opts:[
+   ["🏃","Бігати далеко від дорослого"],
+   ["🚪","Виходити самому без дозволу"],
+   ["🧑‍🤝‍🧑","Залишатися поруч із дорослим і слухати його"]
+  ]
+ }
+
+ ]
+},
+
+/* РІВЕНЬ 4 */
+{
+ title:"Збери рюкзачок",
+
+ tip:"Рюкзак готують разом із дорослими. Не затримуйся і не повертайся за речами, якщо дорослий кличе в укриття.",
+
+ tasks:[
+
+ {
+  q:"Що варто покласти в рюкзачок, щоб можна було попити?",
+  mascot:"🐻🎒",
+  a:0,
+  opts:[
+   ["💧","Пляшечку води"],
+   ["🧱","Важкий камінь"],
+   ["🪨","Жменю камінців"]
+  ]
+ },
+
+ {
+  q:"Що допоможе бачити, якщо в приміщенні темно?",
+  mascot:"🐻🔦",
+  a:1,
+  opts:[
+   ["🪁","Повітряного змія"],
+   ["🔦","Ліхтарик"],
+   ["🎈","Повітряну кульку"]
+  ]
+ },
+
+ {
+  q:"Яку річ можна взяти, щоб було затишніше?",
+  mascot:"🐻🧸",
+  a:2,
+  opts:[
+   ["🪑","Великий стілець"],
+   ["📺","Телевізор"],
+   ["🧸","Улюблену маленьку іграшку"]
+  ]
+ },
+
+ {
+  q:"Що можна взяти для легкого перекусу, якщо дорослий підготував?",
+  mascot:"🐻🍎",
+  a:0,
+  opts:[
+   ["🍎","Невеликий перекус"],
+   ["🍽️","Велику каструлю"],
+   ["🧊","Крижину"]
+  ]
+ }
+
+ ]
+},
+
+/* РІВЕНЬ 5 */
+{
+ title:"Хто поруч?",
+
+ tip:"Якщо загубився / загубилася, звернися до поліцейського або іншого працівника служби допомоги. Не йди з незнайомою людиною.",
+
+ tasks:[
+
+ {
+  q:"Тобі страшно. До кого можна підійти по обійми й підтримку?",
+  mascot:"🐻🤍",
+  a:0,
+  opts:[
+   ["👩","До мами, тата або рідних"],
+   ["🚶","До незнайомої людини й піти з нею"],
+   ["🙊","Нікому не розповідати"]
+  ]
+ },
+
+ {
+  q:"Ти в дитячому садочку і потребуєш допомоги. Хто може допомогти?",
+  mascot:"🐻🏫",
+  a:1,
+  opts:[
+   ["🧒","Дитина, яку ти не знаєш"],
+   ["👩‍🏫","Вихователь або вчитель"],
+   ["🚪","Залишитися самому в кімнаті"]
+  ]
+ },
+
+ {
+  q:"Мами чи тата зараз немає поруч. Який дорослий може допомогти?",
+  mascot:"🐻🫶",
+  a:2,
+  opts:[
+   ["🙈","Сховатися й мовчати"],
+   ["🚗","Піти з незнайомцем"],
+   ["🧑‍🦳","Інший дорослий, якому ти довіряєш"]
+  ]
+ }
+
+ ]
+}
+
+];
+
+
+/* ===================================
+   ЗМІННІ ГРИ
+=================================== */
+
+let level=0;
+let task=0;
+let stars=0;
+let locked=false;
+let sound=true;
+
+const $ = id => document.getElementById(id);
+
+
+/* ===================================
+   ОЗВУЧЕННЯ
+=================================== */
+
+function speak(text) {
+
+ if(!sound || !("speechSynthesis" in window))
+ return;
+
+ window.speechSynthesis.cancel();
+
+ const u = new SpeechSynthesisUtterance(text);
+
+ u.lang="uk-UA";
+ u.rate=0.88;
+ u.pitch=1.08;
+
+ const voices=window.speechSynthesis.getVoices();
+
+ const voice=voices.find(v =>
+  v.lang && v.lang.toLowerCase().startsWith("uk")
+ );
+
+ if(voice) u.voice=voice;
+
+ window.speechSynthesis.speak(u);
+}
+
+
+/* ===================================
+   ПОКАЗ СТОРІНОК
+=================================== */
+
+function show(id) {
+ $(id).classList.remove("hidden");
+}
+
+function hide(id) {
+ $(id).classList.add("hidden");
+}
+
+
+/* ===================================
+   ПОЧАТОК ГРИ
+=================================== */
+
+function start() {
+
+ level=0;
+ task=0;
+ stars=0;
+
+ $("starCount").textContent=stars;
+
+ hide("home");
+ hide("finish");
+ show("game");
+
+ render();
+}
+
+
+/* ===================================
+   ВІДОБРАЖЕННЯ ЗАВДАННЯ
+=================================== */
+
+function render() {
+
+ locked=false;
+
+ const L=levels[level];
+ const T=L.tasks[task];
+
+ $("levelLabel").textContent=
+  `Рівень ${level+1} із 5`;
+
+ $("questionCount").textContent=
+  `Завдання ${task+1} із ${L.tasks.length}`;
+
+ $("levelTitle").textContent=L.title;
+
+ $("mascot").textContent=T.mascot;
+
+ $("question").textContent=T.q;
+
+ $("tip").textContent=L.tip;
+
+ $("feedback").textContent="";
+
+ $("feedback").className="feedback";
+
+ hide("nextBtn");
+
+ $("cards").innerHTML="";
+
+ T.opts.forEach((o,i)=> {
+
+  const b=document.createElement("button");
+
+  b.type="button";
+  b.className="choice";
+
+  b.innerHTML=`
+   <span class="pic" aria-hidden="true">${o[0]}</span>
+   <span class="word"></span>
+  `;
+
+  b.querySelector(".word").textContent=o[1];
+
+  b.addEventListener("click",()=>choose(i,b));
+
+  $("cards").appendChild(b);
+
+ });
+
+ const total=levels.reduce(
+  (n,l)=>n+l.tasks.length,0
+ );
+
+ const done=levels.slice(0,level).reduce(
+  (n,l)=>n+l.tasks.length,0
+ )+task;
+
+ $("progress").style.width=
+  (done/total*100)+"%";
+
+ [...$("dots").children].forEach((d,i)=> {
+
+  d.className="dot"+(
+   i<level?" done":
+   i===level?" current":""
+  );
+
+  d.textContent=i<level?"✓":i+1;
+
+ });
+
+ speak(T.q);
+}
+
+
+/* ===================================
+   АНІМАЦІЯ ЗІРОЧОК
+=================================== */
+
+function confetti() {
+
+ const symbols=["⭐","✨","💗","🌼","🎉"];
+
+ for(let i=0;i<15;i++) {
+
+  const e=document.createElement("span");
+
+  e.className="confetti";
+
+  e.textContent=symbols[i%symbols.length];
+
+  e.style.left=Math.random()*95+"vw";
+
+  e.style.top="-30px";
+
+  e.style.animationDelay=
+   Math.random()*.25+"s";
+
+  document.body.appendChild(e);
+
+  setTimeout(()=>e.remove(),1600);
+ }
+}
+
+
+/* ===================================
+   ПЕРЕВІРКА ВІДПОВІДІ
+=================================== */
+
+function choose(i,btn) {
+
+ if(locked) return;
+
+ const T=levels[level].tasks[task];
+
+ if(i===T.a) {
+
+  locked=true;
+
+  btn.classList.add("correct");
+
+  [...$("cards").children].forEach(b=>{
+   b.disabled=true;
+  });
+
+  stars++;
+
+  $("starCount").textContent=stars;
+
+  const praise=[
+   "Молодець! Ти чудово впорався!",
+   "Чудова відповідь! Тримай зірочку!",
+   "Я пишаюся тобою! Так тримати!",
+   "Супер! Ти дуже уважний!"
+  ];
+
+  const msg=praise[
+   Math.floor(Math.random()*praise.length)
+  ];
+
+  $("feedback").textContent="⭐ "+msg;
+
+  $("feedback").className="feedback good";
+
+  confetti();
+
+  speak(
+   msg+" Правильна відповідь: "+
+   T.opts[i][1]+"."
+  );
+
+  $("nextBtn").textContent=
+   task===levels[level].tasks.length-1
+   ?(level===4?"Отримати диплом":"Наступний рівень")
+   :"Наступне завдання";
+
+  show("nextBtn");
+
+ } else {
+
+  btn.classList.add("wrong");
+
+  $("feedback").textContent=
+   "Нічого страшного! Спробуй ще раз. Давай подумаємо разом!";
+
+  $("feedback").className="feedback try";
+
+  speak(
+   "Нічого страшного. Спробуй ще раз. Давай подумаємо разом!"
+  );
+
+  setTimeout(()=>{
+   btn.classList.remove("wrong");
+  },500);
+
+ }
+
+}
+
+
+/* ===================================
+   НАСТУПНЕ ЗАВДАННЯ
+=================================== */
+
+function next() {
+
+ if(!locked) return;
+
+ if(task<levels[level].tasks.length-1) {
+
+  task++;
+
+ } else if(level<4) {
+
+  level++;
+  task=0;
+
+ } else {
+
+  finish();
+  return;
+
+ }
+
+ render();
+}
+
+
+/* ===================================
+   ЗАВЕРШЕННЯ ГРИ
+=================================== */
+
+function finish() {
+
+ hide("game");
+
+ show("finish");
+
+ $("finalStars").textContent=stars;
+
+ $("today").textContent=
+  new Date().toLocaleDateString("uk-UA");
+
+ $("progress").style.width="100%";
+
+ speak(
+  "Вітаю! Ти пройшов усі рівні. Ти маленький знавець безпеки!"
+ );
+
+ confetti();
+}
+
+
+/* ===================================
+   КНОПКИ
+=================================== */
+
+$("startBtn").addEventListener(
+ "click",start
+);
+
+$("nextBtn").addEventListener(
+ "click",next
+);
+
+$("restartBtn").addEventListener(
+ "click",start
+);
+
+$("printBtn").addEventListener(
+ "click",()=>window.print()
+);
+
+
+/* ===================================
+   КНОПКА ЗВУКУ
+=================================== */
+
+$("soundBtn").addEventListener("click",()=> {
+
+ sound=!sound;
+
+ $("soundBtn").textContent=
+  sound?"🔊 Звук увімкнено":"🔇 Звук вимкнено";
+
+ $("soundBtn").setAttribute(
+  "aria-pressed",String(sound)
+ );
+
+ if(!sound && "speechSynthesis" in window) {
+
+  window.speechSynthesis.cancel();
+
+ } else {
+
+  speak("Звук увімкнено.");
+
+ }
+
+});
+
+if("speechSynthesis" in window) {
+ window.speechSynthesis.getVoices();
+}
+
+</script>
+</body>
+</html>
